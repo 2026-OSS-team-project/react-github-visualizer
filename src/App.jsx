@@ -1,31 +1,70 @@
 import { useState, useEffect } from 'react';
 import { getUserRepos, getUserEvents, getRepoLanguages, getRepoContributors } from './services/githubService';
 import { cn } from './utils/cn';
+import { getUsernameFromUrl, pushUsernameToUrl, isValidUsername } from './utils/username';
 import Header from './components/Header';
 import LoadingScreen from './components/LoadingScreen';
+import ErrorMessage from './components/ErrorMessage';
 import OverviewStats from './components/OverviewStats';
 import RepoList from './components/RepoList';
 import LanguageChart from './components/LanguageChart';
 import ContributionsChart from './components/ContributionsChart';
 import RecentActivity from './components/RecentActivity';
 
+function getErrorMessage(error, username) {
+  const status = error.response?.status;
+  if (status === 404) return `GitHub user "${username}" not found.`;
+  if (status === 403 || status === 429) return 'GitHub API rate limit exceeded. Please try again later.';
+  return 'Failed to load GitHub data. Please try again.';
+}
+
 function App() {
+  const [username, setUsername] = useState(getUsernameFromUrl);
   const [repos, setRepos] = useState([]);
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [darkMode, setDarkMode] = useState(false);
   const [aggregatedLanguages, setAggregatedLanguages] = useState({});
   const [topContributors, setTopContributors] = useState([]);
-  const username = 'pipitonelabs';
+
+  // Keep username in sync when the user navigates with browser back/forward
+  useEffect(() => {
+    const handlePopState = () => setUsername(getUsernameFromUrl());
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const handleSearch = (name) => {
+    if (name === username) return;
+    pushUsernameToUrl(name);
+    setUsername(name);
+  };
 
   useEffect(() => {
+    // Ignore results of a previous request if username changed before it finished
+    let ignore = false;
+
     const fetchData = async () => {
+      setLoading(true);
+      setError('');
+      setRepos([]);
+      setEvents([]);
+      setAggregatedLanguages({});
+      setTopContributors([]);
+
+      if (!isValidUsername(username)) {
+        setError(`"${username}" is not a valid GitHub username.`);
+        setLoading(false);
+        return;
+      }
+
       try {
-        setLoading(true);
         const [repoData, eventData] = await Promise.all([
           getUserRepos(username, ''),
           getUserEvents(username, '')
         ]);
+        if (ignore) return;
         setRepos(repoData);
         setEvents(eventData.slice(0, 10)); // Top 10 recent events
 
@@ -41,6 +80,7 @@ function App() {
             console.error(`Error fetching languages for ${repo.name}:`, err);
           }
         }
+        if (ignore) return;
         setAggregatedLanguages(languages);
 
         // Get total contributions for each repo (sum of all contributors' contributions per repo)
@@ -64,23 +104,28 @@ function App() {
             });
           }
         }
+        if (ignore) return;
 
         // Sort repos by total contributions and take top 5
         const topReposByContributions = repoContributions
           .sort((a, b) => b.contributions - a.contributions)
           .slice(0, 5);
 
-        console.log('Top repos by contributions:', topReposByContributions);
         setTopContributors(topReposByContributions);
-      } catch (error) {
-        console.error('Error fetching data:', error);
+      } catch (err) {
+        if (ignore) return;
+        console.error('Error fetching data:', err);
+        setError(getErrorMessage(err, username));
       } finally {
-        setLoading(false);
+        if (!ignore) setLoading(false);
       }
     };
 
     fetchData();
-  }, []);
+    return () => {
+      ignore = true;
+    };
+  }, [username]);
 
   useEffect(() => {
     if (darkMode) {
@@ -90,15 +135,14 @@ function App() {
     }
   }, [darkMode]);
 
+  let content;
   if (loading) {
-    return <LoadingScreen darkMode={darkMode} />;
-  }
-
-  return (
-    <div className={cn("min-h-screen transition-colors", darkMode ? "bg-gray-900" : "bg-gray-50")}>
-      <Header darkMode={darkMode} onToggleDarkMode={() => setDarkMode(!darkMode)} />
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    content = <LoadingScreen />;
+  } else if (error) {
+    content = <ErrorMessage message={error} darkMode={darkMode} />;
+  } else {
+    content = (
+      <>
         <OverviewStats repos={repos} darkMode={darkMode} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -110,6 +154,21 @@ function App() {
             <RecentActivity events={events} username={username} darkMode={darkMode} />
           </aside>
         </div>
+      </>
+    );
+  }
+
+  return (
+    <div className={cn("min-h-screen transition-colors", darkMode ? "bg-gray-900" : "bg-gray-50")}>
+      <Header
+        username={username}
+        onSearch={handleSearch}
+        darkMode={darkMode}
+        onToggleDarkMode={() => setDarkMode(!darkMode)}
+      />
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {content}
       </main>
     </div>
   );
