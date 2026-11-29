@@ -1,3 +1,15 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+html,
+body {
+  min-width: 500px;
+  width: 100%;
+  margin: 0;
+}
+
+#root {
+  min-width: 500px;
+  width: 100%;
+}
