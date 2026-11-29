@@ -2,7 +2,13 @@
 
 A simple React-based tool for visualizing GitHub repository data, including stats, languages, contributors, and recent activity.
 
-**Live Demo**: [https://react-github-visualizer.vercel.app/](https://react-github-visualizer.vercel.app/)
+[origin](https://github.com/pipitonelabs/react-github-visualizer)
+[Vercel URL](https://react-github-visualizer-omega.vercel.app/)
+
+## 13주차 주요 변경사항
+- 컴포넌트 분리
+- 사용자명 검색기능 추가
+- 반응형 UI 구조 수정
 
 ## Features
 
