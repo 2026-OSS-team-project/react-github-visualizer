@@ -9,7 +9,7 @@ function RecentActivity({ events, username, darkMode }) {
       </h3>
       <ul className="space-y-2">
         {events.map((event, index) => (
-          <li key={index} className="text-sm text-gray-600 dark:text-gray-300">
+          <li key={index} className={`text-sm text-gray-600 dark:text-gray-300 ${ index >= 5 ? "hidden lg:list-item" : ""}`}>
             {event.type}: <a
               href={`https://github.com/${username}/${event.repo.name}`}
               target="_blank"

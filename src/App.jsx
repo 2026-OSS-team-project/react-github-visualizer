@@ -146,12 +146,17 @@ function App() {
         <OverviewStats repos={repos} darkMode={darkMode} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <RepoList repos={repos} username={username} darkMode={darkMode} />
+          <div className="lg:col-span-2 lg:order-1 order-2">
+            <RepoList repos={repos} username={username} darkMode={darkMode}/>
+          </div>
+          
 
-          <aside className="space-y-8">
+          <aside className="grid content-start grid-cols-2 lg:grid-cols-1 gap-4 order-1 lg:order-2">
             <LanguageChart languages={aggregatedLanguages} darkMode={darkMode} />
             <ContributionsChart topRepos={topContributors} darkMode={darkMode} />
-            <RecentActivity events={events} username={username} darkMode={darkMode} />
+            <div className="col-span-2 lg:col-span-1">
+              <RecentActivity events={events} username={username} darkMode={darkMode} />
+            </div>
           </aside>
         </div>
       </>
