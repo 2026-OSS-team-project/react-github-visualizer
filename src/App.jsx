@@ -61,8 +61,8 @@ function App() {
 
       try {
         const [repoData, eventData] = await Promise.all([
-          getUserRepos(username, ''),
-          getUserEvents(username, '')
+          getUserRepos(username),
+          getUserEvents(username)
         ]);
         if (ignore) return;
         setRepos(repoData);
@@ -72,7 +72,7 @@ function App() {
         const languages = {};
         for (const repo of repoData.slice(0, 5)) {
           try {
-            const langData = await getRepoLanguages(username, repo.name, '');
+            const langData = await getRepoLanguages(username, repo.name);
             Object.entries(langData).forEach(([lang, bytes]) => {
               languages[lang] = (languages[lang] || 0) + bytes;
             });
@@ -87,7 +87,7 @@ function App() {
         const repoContributions = [];
         for (const repo of repoData.slice(0, 10)) { // Limit to first 10 repos to avoid rate limits
           try {
-            const contribData = await getRepoContributors(username, repo.name, '');
+            const contribData = await getRepoContributors(username, repo.name);
             const totalContributions = contribData.reduce((sum, contrib) => sum + contrib.contributions, 0);
             repoContributions.push({
               name: repo.name,

@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const API_BASE = 'https://api.github.com';
+// GitHub API 프록시 (https://github.com/ggm77/github-proxy)
+// 토큰은 프록시 서버에만 있으므로 프론트에서는 보내지 않습니다.
+const API_BASE = import.meta.env.VITE_API_BASE_URL ?? 'https://github.seohamin.com/api/github';
 
 const api = axios.create({
   baseURL: API_BASE,
@@ -9,67 +11,40 @@ const api = axios.create({
   },
 });
 
-export const getUserRepos = async (username, token, perPage = 100) => {
-  const config = {
+export const getUserRepos = async (username, perPage = 100) => {
+  const response = await api.get(`/users/${username}/repos`, {
     params: { per_page: perPage, sort: 'updated', direction: 'desc' },
-  };
-  if (token) {
-    config.headers = { Authorization: `token ${token}` };
-  }
-  const response = await api.get(`/users/${username}/repos`, config);
+  });
   return response.data;
 };
 
-export const getRepo = async (owner, repo, token) => {
-  const config = {};
-  if (token) {
-    config.headers = { Authorization: `token ${token}` };
-  }
-  const response = await api.get(`/repos/${owner}/${repo}`, config);
+export const getRepo = async (owner, repo) => {
+  const response = await api.get(`/repos/${owner}/${repo}`);
   return response.data;
 };
 
-export const getRepoContributors = async (owner, repo, token, perPage = 100) => {
-  const config = {
+export const getRepoContributors = async (owner, repo, perPage = 100) => {
+  const response = await api.get(`/repos/${owner}/${repo}/contributors`, {
     params: { per_page: perPage, anon: 'true' },
-  };
-  if (token) {
-    config.headers = { Authorization: `token ${token}` };
-  }
-  const response = await api.get(`/repos/${owner}/${repo}/contributors`, config);
+  });
   return response.data;
 };
 
-export const getRepoLanguages = async (owner, repo, token) => {
-  const config = {};
-  if (token) {
-    config.headers = { Authorization: `token ${token}` };
-  }
-  const response = await api.get(`/repos/${owner}/${repo}/languages`, config);
+export const getRepoLanguages = async (owner, repo) => {
+  const response = await api.get(`/repos/${owner}/${repo}/languages`);
   return response.data;
 };
 
-export const searchRepos = async (query, token, perPage = 10) => {
-  console.log('API call to search repos with query:', query);
-  const config = {
+export const searchRepos = async (query, perPage = 10) => {
+  const response = await api.get('/search/repositories', {
     params: { q: query, per_page: perPage, sort: 'stars', order: 'desc' },
-  };
-  if (token) {
-    config.headers = { Authorization: `token ${token}` };
-  }
-  const response = await api.get('/search/repositories', config);
-  console.log('API response status:', response.status);
-  console.log('API response data:', response.data);
+  });
   return response.data.items;
 };
 
-export const getUserEvents = async (username, token, perPage = 30) => {
-  const config = {
+export const getUserEvents = async (username, perPage = 30) => {
+  const response = await api.get(`/users/${username}/events`, {
     params: { per_page: perPage },
-  };
-  if (token) {
-    config.headers = { Authorization: `token ${token}` };
-  }
-  const response = await api.get(`/users/${username}/events`, config);
+  });
   return response.data;
 };
