@@ -155,7 +155,7 @@ function App() {
             <LanguageChart languages={aggregatedLanguages} darkMode={darkMode} />
             <ContributionsChart topRepos={topContributors} darkMode={darkMode} />
             <div className="col-span-2 lg:col-span-1">
-              <RecentActivity events={events} username={username} darkMode={darkMode} />
+              <RecentActivity events={events} darkMode={darkMode} />
             </div>
           </aside>
         </div>

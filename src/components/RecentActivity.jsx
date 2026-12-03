@@ -1,7 +1,7 @@
 import { Activity } from 'lucide-react';
 import Card from './Card';
 
-function RecentActivity({ events, username, darkMode }) {
+function RecentActivity({ events, darkMode }) {
   return (
     <Card darkMode={darkMode}>
       <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
@@ -11,7 +11,7 @@ function RecentActivity({ events, username, darkMode }) {
         {events.map((event, index) => (
           <li key={index} className={`text-sm text-gray-600 dark:text-gray-300 ${ index >= 5 ? "hidden lg:list-item" : ""}`}>
             {event.type}: <a
-              href={`https://github.com/${username}/${event.repo.name}`}
+              href={`https://github.com/${event.repo.name}`}
               target="_blank"
               rel="noopener noreferrer"
               className="text-blue-500 hover:underline"
