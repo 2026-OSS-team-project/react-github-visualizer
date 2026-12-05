@@ -18,7 +18,7 @@ function getErrorMessage(error, username) {
   const status = error.response?.status;
   if (status === 404) return `GitHub user "${username}" not found.`;
   if (status === 403 || status === 429) return 'GitHub API rate limit exceeded. Please try again later.';
-  return 'Failed to load GitHub data. Please try again.';
+  return 'Could not load this developer card. Please try again.';
 }
 
 function App() {

@@ -40,10 +40,10 @@ function PinnedRepos({ repos, darkMode }) {
   };
 
   return (
-    <section aria-label="Pinned repositories" className="mb-8">
+    <section aria-label="Featured projects" className="mb-8">
       <div className="flex items-center justify-between mb-4">
         <h2 className="flex items-center text-2xl font-bold text-gray-900 dark:text-white">
-          <Pin className="h-6 w-6 mr-2" /> Pinned
+          <Pin className="h-6 w-6 mr-2" /> Featured Projects
         </h2>
         {!(edges.start && edges.end) && (
           <div className="flex gap-2">

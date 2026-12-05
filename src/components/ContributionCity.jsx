@@ -96,7 +96,7 @@ function ContributionCity({ username, darkMode }) {
               <Stat label="Contributions" value={data.totalContributions.toLocaleString()} />
               <Stat label="Active days" value={activeDays} />
               <Stat label="Longest streak" value={`${longestStreak} days`} />
-              <Stat label="Tallest building" value={busiest ? `${busiest.count} · ${busiest.date}` : '-'} />
+              <Stat label="Busiest day" value={busiest ? `${busiest.count} · ${busiest.date}` : '-'} />
             </dl>
 
             <div className="mt-4 mb-2 flex flex-wrap items-center justify-between gap-2">

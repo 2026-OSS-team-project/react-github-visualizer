@@ -29,7 +29,7 @@ function ShareButton({ username, darkMode }) {
         className="flex items-center px-4 py-2 rounded-lg bg-blue-600 text-sm text-white hover:bg-blue-700 transition-colors"
       >
         {status === 'copied' ? <Check className="h-4 w-4 mr-2" /> : <Share2 className="h-4 w-4 mr-2" />}
-        <span aria-live="polite">{status === 'copied' ? 'Link copied' : 'Copy link'}</span>
+        <span aria-live="polite">{status === 'copied' ? 'Link copied' : 'Copy card link'}</span>
       </button>
       {/* Without clipboard access the link can still be copied by hand */}
       {status === 'failed' && (

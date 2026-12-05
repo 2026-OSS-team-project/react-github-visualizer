@@ -27,9 +27,10 @@ function LanguageChart({ languages, darkMode }) {
 
   return (
     <Card darkMode={darkMode}>
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center">
-        <Code className="h-5 w-5 mr-2" /> Language Breakdown
+      <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center">
+        <Code className="h-5 w-5 mr-2" /> Languages
       </h3>
+      <p className="mb-4 text-xs text-gray-500 dark:text-gray-400">Share of code by size</p>
       {languageData.length > 0 ? (
         <>
           <ResponsiveContainer width="100%" height={160}>

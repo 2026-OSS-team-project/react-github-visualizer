@@ -33,7 +33,7 @@ function RepoCard({ repo, username, darkMode, onShowReadme }) {
       <div className="flex justify-between items-center gap-4">
         <div className="flex items-center text-sm text-gray-500 dark:text-gray-400">
           <Code className="h-4 w-4 mr-1" />
-          Language: {repo.language || 'Unknown'}
+          Language: {repo.language || 'Not detected'}
         </div>
         <button
           type="button"
@@ -79,7 +79,7 @@ function RepoList({ repos, pinnedRepos, username, darkMode }) {
 
   return (
     <section className="lg:col-span-2">
-      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Your Repositories ({listed.length}{nextPage ? '+' : ''})</h2>
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Repositories ({listed.length}{nextPage ? '+' : ''})</h2>
       <div className="grid grid-cols-1 gap-6">
         {listed.map((repo) => (
           <RepoCard

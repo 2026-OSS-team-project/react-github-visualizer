@@ -24,13 +24,13 @@ function OverviewStats({ stats, darkMode }) {
 
   return (
     <section className="mb-8">
-      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Overview Stats</h2>
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Highlights</h2>
       <div className="grid grid-cols-2 gap-4">
-        <StatCard icon={<Star className="h-8 w-8 mr-3 text-yellow-500" />} label="Total Stars" value={format(stats?.totalStars)} darkMode={darkMode} />
-        <StatCard icon={<GitFork className="h-8 w-8 mr-3 text-green-500" />} label="Total Forks" value={format(stats?.totalForks)} darkMode={darkMode} />
+        <StatCard icon={<Star className="h-8 w-8 mr-3 text-yellow-500" />} label="Stars earned" value={format(stats?.totalStars)} darkMode={darkMode} />
+        <StatCard icon={<GitFork className="h-8 w-8 mr-3 text-green-500" />} label="Times forked" value={format(stats?.totalForks)} darkMode={darkMode} />
       </div>
       <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
-        {stats?.truncated ? 'Counted over the first 1,000 public repositories, forks excluded.' : 'All public repositories, forks excluded.'}
+        {stats?.truncated ? 'From the first 1,000 public repositories they own (forks excluded).' : 'From all public repositories they own (forks excluded).'}
       </p>
     </section>
   );
