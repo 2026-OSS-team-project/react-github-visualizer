@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getUserRepos, getRepoLanguages, getRepoContributors } from './services/githubService';
+import { getUserRepos, getUserLanguages, getRepoContributors } from './services/githubService';
 import { cn } from './utils/cn';
 import { getUsernameFromUrl, pushUsernameToUrl, isValidUsername } from './utils/username';
 import Header from './components/Header';
@@ -24,7 +24,8 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [darkMode, setDarkMode] = useState(false);
-  const [aggregatedLanguages, setAggregatedLanguages] = useState({});
+  // null while loading
+  const [aggregatedLanguages, setAggregatedLanguages] = useState(null);
   const [topContributors, setTopContributors] = useState([]);
 
   // Keep username in sync when the user navigates with browser back/forward
@@ -51,7 +52,7 @@ function App() {
       setLoading(true);
       setError('');
       setRepos([]);
-      setAggregatedLanguages({});
+      setAggregatedLanguages(null);
       setTopContributors([]);
 
       if (!isValidUsername(username)) {
@@ -60,25 +61,21 @@ function App() {
         return;
       }
 
+      // Not awaited: large accounts can take tens of seconds, so the chart fills in on its own
+      getUserLanguages(username)
+        .then((languages) => {
+          if (!ignore) setAggregatedLanguages(languages);
+        })
+        .catch((err) => {
+          if (ignore) return;
+          console.error('Error fetching languages:', err);
+          setAggregatedLanguages({});
+        });
+
       try {
         const repoData = await getUserRepos(username);
         if (ignore) return;
         setRepos(repoData);
-
-        // Aggregate languages from first 5 repos to avoid rate limits
-        const languages = {};
-        for (const repo of repoData.slice(0, 5)) {
-          try {
-            const langData = await getRepoLanguages(username, repo.name);
-            Object.entries(langData).forEach(([lang, bytes]) => {
-              languages[lang] = (languages[lang] || 0) + bytes;
-            });
-          } catch (err) {
-            console.error(`Error fetching languages for ${repo.name}:`, err);
-          }
-        }
-        if (ignore) return;
-        setAggregatedLanguages(languages);
 
         // Get total contributions for each repo (sum of all contributors' contributions per repo)
         const repoContributions = [];

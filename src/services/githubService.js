@@ -30,8 +30,11 @@ export const getRepoContributors = async (owner, repo, perPage = 100) => {
   return response.data;
 };
 
-export const getRepoLanguages = async (owner, repo) => {
-  const response = await api.get(`/repos/${owner}/${repo}/languages`);
+// 소유한 공개 저장소 전체(포크 제외)의 언어별 바이트 합계: { JavaScript: 12345, ... }
+export const getUserLanguages = async (username) => {
+  const response = await api.get(`/graphql/users/${username}/languages`, {
+    params: { format: 'map' },
+  });
   return response.data;
 };
 
