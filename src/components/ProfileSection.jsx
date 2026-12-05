@@ -46,7 +46,7 @@ function ProfileSection({ username, languages, darkMode }) {
   if (!user) return null;
 
   return (
-    <section aria-label="Profile" className="mb-8 space-y-4">
+    <section aria-label="Profile" className="mb-12 space-y-12">
       <ProfileCard user={user} languages={languages} darkMode={darkMode} />
       {readme && <ProfileReadme readme={readme} darkMode={darkMode} />}
     </section>

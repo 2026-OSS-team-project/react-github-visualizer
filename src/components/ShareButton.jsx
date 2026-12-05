@@ -22,7 +22,7 @@ function ShareButton({ username, darkMode }) {
   };
 
   return (
-    <div className="flex flex-col items-center sm:items-end gap-2">
+    <div className="flex flex-col items-end gap-2">
       <button
         type="button"
         onClick={copy}

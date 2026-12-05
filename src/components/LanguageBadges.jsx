@@ -22,7 +22,7 @@ function LanguageBadges({ languages }) {
   if (!languages?.length) return null;
 
   return (
-    <ul aria-label="Frequently used languages" className="mt-4 flex flex-wrap justify-center sm:justify-start gap-2">
+    <ul aria-label="Frequently used languages" className="mt-5 flex flex-wrap gap-2">
       {getTopLanguages(languages).map((language) => (
         <li key={language.name}>
           <Badge language={language} />

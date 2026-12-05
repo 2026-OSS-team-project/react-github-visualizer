@@ -1,16 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Building2 } from 'lucide-react';
 import { getContributions } from '../services/githubService';
 import { summarize, totalsByMonth } from '../utils/contributions';
 import { cn } from '../utils/cn';
 import Card from './Card';
 import CitySkyline, { CityLegend } from './CitySkyline';
+import SectionHeading from './SectionHeading';
 
 const plural = (count) => `${count.toLocaleString()} contribution${count === 1 ? '' : 's'}`;
 
 function Stat({ label, value }) {
   return (
-    <div>
+    <div className="rounded-xl bg-gray-50 dark:bg-gray-900/50 px-4 py-3">
       <dt className="text-xs text-gray-500 dark:text-gray-400">{label}</dt>
       <dd className="text-xl font-bold text-gray-900 dark:text-white">{value}</dd>
     </div>
@@ -52,38 +52,34 @@ function ContributionCity({ username, darkMode }) {
   if (hidden) return null;
 
   return (
-    <section aria-label="Contribution city" className="mb-8">
-      <Card darkMode={darkMode}>
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="flex items-center text-2xl font-bold text-gray-900 dark:text-white">
-              <Building2 className="h-6 w-6 mr-2" /> Contribution City
-            </h2>
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              One building per day. The busier the day, the taller the building.
-            </p>
-          </div>
-          {data && (
-            <select
-              value={year}
-              onChange={(e) => {
-                setYear(e.target.value);
-                setSelected(null);
-              }}
-              aria-label="Year"
-              className={cn(
-                'px-3 py-2 rounded-lg border text-sm',
-                darkMode ? 'bg-gray-700 border-gray-600 text-white' : 'bg-white border-gray-300 text-gray-900',
-              )}
-            >
-              <option value="">Last 12 months</option>
-              {data.contributionYears.map((y) => (
-                <option key={y} value={y}>{y}</option>
-              ))}
-            </select>
-          )}
-        </div>
+    <section aria-label="Contribution city" className="mb-12">
+      <SectionHeading
+        eyebrow="Activity"
+        title="Contribution City"
+        description="One building per day. The busier the day, the taller the building."
+      >
+        {data && (
+          <select
+            value={year}
+            onChange={(e) => {
+              setYear(e.target.value);
+              setSelected(null);
+            }}
+            aria-label="Year"
+            className={cn(
+              'px-3 py-2 rounded-lg border text-sm',
+              darkMode ? 'bg-gray-700 border-gray-600 text-white' : 'bg-white border-gray-300 text-gray-900',
+            )}
+          >
+            <option value="">Last 12 months</option>
+            {data.contributionYears.map((y) => (
+              <option key={y} value={y}>{y}</option>
+            ))}
+          </select>
+        )}
+      </SectionHeading>
 
+      <Card darkMode={darkMode} className="rounded-2xl">
         {result?.failed && !loading && (
           <p className="mt-4 text-sm text-red-500">Failed to load contributions. Please try again later.</p>
         )}
@@ -92,7 +88,7 @@ function ContributionCity({ username, darkMode }) {
           !result?.failed && <p className="py-8 text-center text-gray-500 dark:text-gray-400">Building the city...</p>
         ) : (
           <div className={cn('transition-opacity', loading && 'opacity-50')}>
-            <dl className="mt-4 flex flex-wrap gap-x-10 gap-y-3">
+            <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               <Stat label="Contributions" value={data.totalContributions.toLocaleString()} />
               <Stat label="Active days" value={activeDays} />
               <Stat label="Longest streak" value={`${longestStreak} days`} />
@@ -106,7 +102,8 @@ function ContributionCity({ username, darkMode }) {
               <CityLegend darkMode={darkMode} />
             </div>
 
-            <div className="overflow-x-auto">
+            {/* Day or night sky behind the city */}
+            <div className="overflow-x-auto rounded-xl bg-gradient-to-b from-sky-100 to-white dark:from-slate-950 dark:to-gray-800 p-3">
               <CitySkyline
                 // Remount per period so the buildings rise again
                 key={data.from}

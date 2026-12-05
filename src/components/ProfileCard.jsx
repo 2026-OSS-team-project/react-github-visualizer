@@ -1,4 +1,5 @@
-import { Building2, ExternalLink, Link as LinkIcon, MapPin, Users } from 'lucide-react';
+import { Building2, ExternalLink, Link as LinkIcon, MapPin } from 'lucide-react';
+import { cn } from '../utils/cn';
 import Card from './Card';
 import ShareButton from './ShareButton';
 import LanguageBadges from './LanguageBadges';
@@ -14,68 +15,92 @@ function getWebsiteUrl(blog) {
   }
 }
 
+function Meta({ icon, children }) {
+  return (
+    <li className="flex items-center min-w-0">
+      <span className="mr-1.5 shrink-0">{icon}</span>
+      {children}
+    </li>
+  );
+}
+
+// The business card at the top of the page
 function ProfileCard({ user, languages, darkMode }) {
   const websiteUrl = getWebsiteUrl(user.blog);
+  // Organizations cannot follow anyone
+  const counts = [
+    ['followers', user.followers],
+    ...(user.type === 'Organization' ? [] : [['following', user.following]]),
+    ['public repos', user.public_repos],
+  ];
 
   return (
-    <Card darkMode={darkMode}>
-      <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-        <img
-          src={user.avatar_url}
-          alt={`${user.login} avatar`}
-          className="h-32 w-32 shrink-0 rounded-full border border-gray-200 dark:border-gray-700"
-        />
-        <div className="min-w-0 flex-1 text-center sm:text-left">
-          <h2 className="text-3xl font-bold break-words text-gray-900 dark:text-white">{user.name || user.login}</h2>
-          <a
-            href={user.html_url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center text-gray-500 dark:text-gray-400 hover:underline"
-          >
-            @{user.login} <ExternalLink className="h-4 w-4 ml-1" />
-          </a>
+    <Card darkMode={darkMode} className="p-0 overflow-hidden rounded-2xl">
+      <div
+        aria-hidden="true"
+        className="h-28 sm:h-40 bg-gradient-to-br from-blue-600 via-indigo-600 to-slate-900"
+      >
+        {/* faint dot grid over the cover */}
+        <div className="h-full w-full opacity-25 [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:18px_18px]" />
+      </div>
 
-          {user.bio && (
-            <p className="mt-3 whitespace-pre-line break-words text-gray-700 dark:text-gray-200">{user.bio}</p>
-          )}
-
-          <ul className="mt-4 flex flex-wrap justify-center sm:justify-start gap-x-5 gap-y-2 text-sm text-gray-600 dark:text-gray-400">
-            <li className="flex items-center">
-              <Users className="h-4 w-4 mr-1" />
-              {user.followers.toLocaleString()} followers
-              {/* Organizations cannot follow anyone */}
-              {user.type !== 'Organization' && ` · ${user.following.toLocaleString()} following`}
-            </li>
-            {user.company && (
-              <li className="flex items-center">
-                <Building2 className="h-4 w-4 mr-1" /> {user.company}
-              </li>
+      <div className="px-6 sm:px-10 pb-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <img
+            src={user.avatar_url}
+            alt={`${user.login} avatar`}
+            className={cn(
+              'relative -mt-16 h-32 w-32 sm:-mt-20 sm:h-40 sm:w-40 rounded-full ring-4',
+              darkMode ? 'ring-gray-800 bg-gray-800' : 'ring-white bg-white',
             )}
-            {user.location && (
-              <li className="flex items-center">
-                <MapPin className="h-4 w-4 mr-1" /> {user.location}
-              </li>
-            )}
-            {websiteUrl && (
-              <li className="flex items-center min-w-0">
-                <LinkIcon className="h-4 w-4 mr-1 shrink-0" />
-                <a
-                  href={websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="break-all text-blue-500 hover:underline"
-                >
-                  {user.blog}
-                </a>
-              </li>
-            )}
-          </ul>
-
-          <LanguageBadges languages={languages} />
+          />
+          <div className="flex flex-wrap items-start gap-2 pt-4">
+            <a
+              href={user.html_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+            >
+              GitHub <ExternalLink className="h-4 w-4 ml-2" />
+            </a>
+            <ShareButton username={user.login} darkMode={darkMode} />
+          </div>
         </div>
 
-        <ShareButton username={user.login} darkMode={darkMode} />
+        <h2 className="mt-5 text-3xl sm:text-4xl font-extrabold tracking-tight break-words text-gray-900 dark:text-white">
+          {user.name || user.login}
+        </h2>
+        <p className="font-mono text-sm text-gray-500 dark:text-gray-400">@{user.login}</p>
+
+        {user.bio && (
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed whitespace-pre-line break-words text-gray-700 dark:text-gray-200">
+            {user.bio}
+          </p>
+        )}
+
+        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-gray-600 dark:text-gray-400">
+          {user.company && <Meta icon={<Building2 className="h-4 w-4" />}>{user.company}</Meta>}
+          {user.location && <Meta icon={<MapPin className="h-4 w-4" />}>{user.location}</Meta>}
+          {websiteUrl && (
+            <Meta icon={<LinkIcon className="h-4 w-4" />}>
+              <a href={websiteUrl} target="_blank" rel="noopener noreferrer" className="break-all text-blue-500 hover:underline">
+                {user.blog}
+              </a>
+            </Meta>
+          )}
+        </ul>
+
+        <LanguageBadges languages={languages} />
+
+        <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3 border-t border-gray-200 dark:border-gray-700 pt-5">
+          {counts.map(([label, value]) => (
+            // dt comes first for screen readers, the number is shown on top
+            <div key={label} className="flex flex-col-reverse">
+              <dt className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">{label}</dt>
+              <dd className="text-2xl font-bold text-gray-900 dark:text-white">{value.toLocaleString()}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </Card>
   );
