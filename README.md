@@ -14,6 +14,7 @@ A simple React-based tool for visualizing GitHub repository data, including stat
 
 - **Profile Card**: Shows the avatar, name, bio and profile README, like a developer business card
 - **Pinned Repositories**: Shows the repositories pinned on the profile as horizontally sliding cards
+- **Contribution City**: Draws the contribution calendar as an isometric city, one building per day, with a night view in dark mode
 - **Overview Stats**: Displays total stars and forks across all repositories
 - **Repository List**: Shows all public repositories with key details
 - **Repository README**: Previews each README in the list and opens the full text in a modal

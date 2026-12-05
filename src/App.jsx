@@ -12,6 +12,7 @@ import ContributionsChart from './components/ContributionsChart';
 import UsernameModal from './components/UsernameModal';
 import ProfileSection from './components/ProfileSection';
 import PinnedRepos from './components/PinnedRepos';
+import ContributionCity from './components/ContributionCity';
 
 function getErrorMessage(error, username) {
   const status = error.response?.status;
@@ -156,6 +157,8 @@ function App() {
     content = (
       <>
         {pinnedRepos.length > 0 && <PinnedRepos repos={pinnedRepos} darkMode={darkMode} />}
+
+        <ContributionCity key={username} username={username} darkMode={darkMode} />
 
         <OverviewStats repos={repos} darkMode={darkMode} />
 

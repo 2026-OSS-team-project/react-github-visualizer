@@ -29,6 +29,14 @@ export const getPinnedRepos = async (username) => {
   return response.data.repositories;
 };
 
+// Daily contribution calendar (users only). Without a year: the last 12 months
+export const getContributions = async (username, year) => {
+  const response = await api.get(`/graphql/users/${username}/contributions`, {
+    params: { year },
+  });
+  return response.data;
+};
+
 export const getRepo = async (owner, repo) => {
   const response = await api.get(`/repos/${owner}/${repo}`);
   return response.data;
