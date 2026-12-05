@@ -10,6 +10,7 @@ import RepoList from './components/RepoList';
 import LanguageChart from './components/LanguageChart';
 import ContributionsChart from './components/ContributionsChart';
 import UsernameModal from './components/UsernameModal';
+import ProfileSection from './components/ProfileSection';
 
 function getErrorMessage(error, username) {
   const status = error.response?.status;
@@ -168,6 +169,9 @@ function App() {
         />
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {isValidUsername(username) && !error && (
+            <ProfileSection key={username} username={username} darkMode={darkMode} />
+          )}
           {content}
         </main>
       </div>

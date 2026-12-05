@@ -11,6 +11,11 @@ const api = axios.create({
   },
 });
 
+export const getUser = async (username) => {
+  const response = await api.get(`/users/${username}`);
+  return response.data;
+};
+
 export const getUserRepos = async (username, perPage = 100) => {
   const response = await api.get(`/users/${username}/repos`, {
     params: { per_page: perPage, sort: 'updated', direction: 'desc' },
