@@ -5,7 +5,7 @@ import ProfileReadme from './ProfileReadme';
 
 // Loads on its own so the business card shows up before the slower repository data.
 // Mount with key={username} to reset the state for another user.
-function ProfileSection({ username, darkMode }) {
+function ProfileSection({ username, languages, darkMode }) {
   const [user, setUser] = useState(null);
   const [readme, setReadme] = useState(null);
 
@@ -47,7 +47,7 @@ function ProfileSection({ username, darkMode }) {
 
   return (
     <section aria-label="Profile" className="mb-8 space-y-4">
-      <ProfileCard user={user} darkMode={darkMode} />
+      <ProfileCard user={user} languages={languages} darkMode={darkMode} />
       {readme && <ProfileReadme readme={readme} darkMode={darkMode} />}
     </section>
   );

@@ -29,7 +29,7 @@ function App() {
   const [error, setError] = useState('');
   const [darkMode, setDarkMode] = useState(getInitialDarkMode);
   // null while loading
-  const [aggregatedLanguages, setAggregatedLanguages] = useState(null);
+  const [languageStats, setLanguageStats] = useState(null);
   // null while loading, false if it could not be loaded
   const [stats, setStats] = useState(null);
 
@@ -63,7 +63,7 @@ function App() {
       setError('');
       setRepos([]);
       setPinnedRepos([]);
-      setAggregatedLanguages(null);
+      setLanguageStats(null);
       setStats(null);
 
       if (!isValidUsername(username)) {
@@ -75,12 +75,12 @@ function App() {
       // Not awaited: large accounts can take tens of seconds, so the chart fills in on its own
       getUserLanguages(username)
         .then((languages) => {
-          if (!ignore) setAggregatedLanguages(languages);
+          if (!ignore) setLanguageStats(languages);
         })
         .catch((err) => {
           if (ignore) return;
           console.error('Error fetching languages:', err);
-          setAggregatedLanguages({});
+          setLanguageStats([]);
         })
         // Asked afterwards on purpose: the proxy then reuses the repository list it just collected
         .finally(() => {
@@ -132,6 +132,9 @@ function App() {
     }
   }, [darkMode]);
 
+  // The chart compares code size: { JavaScript: 12345, ... }
+  const languageBytes = languageStats && Object.fromEntries(languageStats.map((l) => [l.name, l.bytes]));
+
   let content;
   if (!username) {
     content = null;
@@ -160,7 +163,7 @@ function App() {
           </div>
 
           <aside className="grid content-start gap-4 order-1 lg:order-2">
-            <LanguageChart languages={aggregatedLanguages} darkMode={darkMode} />
+            <LanguageChart languages={languageBytes} darkMode={darkMode} />
           </aside>
         </div>
       </>
@@ -180,7 +183,12 @@ function App() {
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {isValidUsername(username) && !error && (
-            <ProfileSection key={username} username={username} darkMode={darkMode} />
+            <ProfileSection
+              key={username}
+              username={username}
+              languages={languageStats}
+              darkMode={darkMode}
+            />
           )}
           {content}
         </main>

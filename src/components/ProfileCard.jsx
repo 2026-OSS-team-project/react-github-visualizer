@@ -1,6 +1,7 @@
 import { Building2, ExternalLink, Link as LinkIcon, MapPin, Users } from 'lucide-react';
 import Card from './Card';
 import ShareButton from './ShareButton';
+import LanguageBadges from './LanguageBadges';
 
 // The website field is free text: add the scheme if missing and allow web links only
 function getWebsiteUrl(blog) {
@@ -13,7 +14,7 @@ function getWebsiteUrl(blog) {
   }
 }
 
-function ProfileCard({ user, darkMode }) {
+function ProfileCard({ user, languages, darkMode }) {
   const websiteUrl = getWebsiteUrl(user.blog);
 
   return (
@@ -70,6 +71,8 @@ function ProfileCard({ user, darkMode }) {
               </li>
             )}
           </ul>
+
+          <LanguageBadges languages={languages} />
         </div>
 
         <ShareButton username={user.login} darkMode={darkMode} />

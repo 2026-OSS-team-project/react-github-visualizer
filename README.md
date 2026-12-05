@@ -13,6 +13,7 @@ A simple React-based tool for visualizing GitHub repository data, including stat
 ## Features
 
 - **Profile Card**: Shows the avatar, name, bio and profile README, like a developer business card
+- **Language Badges**: Shows the five languages used in the most repositories as shields.io badges on the profile card
 - **Pinned Repositories**: Shows the repositories pinned on the profile as horizontally sliding cards
 - **Contribution City**: Draws the contribution calendar as an isometric city, one building per day, with a night view in dark mode
 - **Overview Stats**: Displays total stars and forks across all owned public repositories (forks excluded)

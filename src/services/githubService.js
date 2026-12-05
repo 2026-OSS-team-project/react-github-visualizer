@@ -50,12 +50,10 @@ export const getRepo = async (owner, repo) => {
   return response.data;
 };
 
-// 소유한 공개 저장소 전체(포크 제외)의 언어별 바이트 합계: { JavaScript: 12345, ... }
+// 소유한 공개 저장소 전체(포크 제외)의 언어 통계: [{ name, color, bytes, repositories }, ...]
 export const getUserLanguages = async (username) => {
-  const response = await api.get(`/graphql/users/${username}/languages`, {
-    params: { format: 'map' },
-  });
-  return response.data;
+  const response = await api.get(`/graphql/users/${username}/languages`);
+  return response.data.languages;
 };
 
 export const searchRepos = async (query, perPage = 10) => {
