@@ -49,8 +49,8 @@ A simple React-based tool for visualizing GitHub repository data, including stat
 
 ## Usage
 
-The app automatically fetches and displays data for the configured GitHub user. No additional setup required for basic usage.
+When the URL has no `?user=` value, a modal asks for a GitHub username. You can also open a user directly with `?user=<username>`.
 
 ## Configuration
 
-To visualize data for a different GitHub user, update the `username` variable in `src/App.jsx`.
+To visualize data for a different GitHub user, use the search bar in the header.

@@ -9,6 +9,7 @@ import OverviewStats from './components/OverviewStats';
 import RepoList from './components/RepoList';
 import LanguageChart from './components/LanguageChart';
 import ContributionsChart from './components/ContributionsChart';
+import UsernameModal from './components/UsernameModal';
 
 function getErrorMessage(error, username) {
   const status = error.response?.status;
@@ -42,6 +43,9 @@ function App() {
   useEffect(() => {
     // Ignore results of a previous request if username changed before it finished
     let ignore = false;
+
+    // No user selected yet: the modal asks for one first
+    if (!username) return;
 
     const fetchData = async () => {
       setLoading(true);
@@ -129,7 +133,9 @@ function App() {
   }, [darkMode]);
 
   let content;
-  if (loading) {
+  if (!username) {
+    content = null;
+  } else if (loading) {
     content = <LoadingScreen />;
   } else if (error) {
     content = <ErrorMessage message={error} darkMode={darkMode} />;
@@ -155,16 +161,21 @@ function App() {
 
   return (
     <div className={cn("min-h-screen transition-colors", darkMode ? "bg-gray-900" : "bg-gray-50")}>
-      <Header
-        username={username}
-        onSearch={handleSearch}
-        darkMode={darkMode}
-        onToggleDarkMode={() => setDarkMode(!darkMode)}
-      />
+      {/* inert keeps keyboard focus inside the modal while it is open */}
+      <div inert={!username}>
+        <Header
+          username={username}
+          onSearch={handleSearch}
+          darkMode={darkMode}
+          onToggleDarkMode={() => setDarkMode(!darkMode)}
+        />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {content}
-      </main>
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {content}
+        </main>
+      </div>
+
+      {!username && <UsernameModal onSubmit={handleSearch} darkMode={darkMode} />}
     </div>
   );
 }
