@@ -1,5 +1,6 @@
 import { Building2, ExternalLink, Link as LinkIcon, MapPin, Users } from 'lucide-react';
 import Card from './Card';
+import ShareButton from './ShareButton';
 
 // The website field is free text: add the scheme if missing and allow web links only
 function getWebsiteUrl(blog) {
@@ -70,6 +71,8 @@ function ProfileCard({ user, darkMode }) {
             )}
           </ul>
         </div>
+
+        <ShareButton username={user.login} darkMode={darkMode} />
       </div>
     </Card>
   );

@@ -16,10 +16,18 @@ export const getUser = async (username) => {
   return response.data;
 };
 
-export const getUserRepos = async (username, perPage = 100) => {
+export const REPOS_PER_PAGE = 100;
+
+export const getUserRepos = async (username, page = 1) => {
   const response = await api.get(`/users/${username}/repos`, {
-    params: { per_page: perPage, sort: 'updated', direction: 'desc' },
+    params: { per_page: REPOS_PER_PAGE, page, sort: 'updated', direction: 'desc' },
   });
+  return response.data;
+};
+
+// Totals over every owned public repository (forks excluded): { stats: { totalStars, totalForks, truncated } }
+export const getProfileSummary = async (username) => {
+  const response = await api.get(`/graphql/users/${username}/profile`);
   return response.data;
 };
 
@@ -39,13 +47,6 @@ export const getContributions = async (username, year) => {
 
 export const getRepo = async (owner, repo) => {
   const response = await api.get(`/repos/${owner}/${repo}`);
-  return response.data;
-};
-
-export const getRepoContributors = async (owner, repo, perPage = 100) => {
-  const response = await api.get(`/repos/${owner}/${repo}/contributors`, {
-    params: { per_page: perPage, anon: 'true' },
-  });
   return response.data;
 };
 

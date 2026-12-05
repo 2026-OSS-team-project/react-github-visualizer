@@ -1,6 +1,6 @@
 # GitHub Visualizer
 
-A simple React-based tool for visualizing GitHub repository data, including stats, languages, and contributors.
+A simple React-based tool for visualizing GitHub repository data, including stats, languages, and contributions.
 
 [origin](https://github.com/pipitonelabs/react-github-visualizer)
 [Vercel URL](https://react-github-visualizer-omega.vercel.app/)
@@ -15,12 +15,12 @@ A simple React-based tool for visualizing GitHub repository data, including stat
 - **Profile Card**: Shows the avatar, name, bio and profile README, like a developer business card
 - **Pinned Repositories**: Shows the repositories pinned on the profile as horizontally sliding cards
 - **Contribution City**: Draws the contribution calendar as an isometric city, one building per day, with a night view in dark mode
-- **Overview Stats**: Displays total stars and forks across all repositories
-- **Repository List**: Shows all public repositories with key details
+- **Overview Stats**: Displays total stars and forks across all owned public repositories (forks excluded)
+- **Repository List**: Shows public repositories with key details, 100 at a time
 - **Repository README**: Previews each README in the list and opens the full text in a modal
 - **Language Breakdown**: Pie chart showing programming languages used
-- **Top Contributors**: Bar chart of top contributors for the most starred repository
-- **Dark Mode**: Toggle between light and dark themes
+- **Share Link**: Copies a link to a user's card, including the current theme (`?user=<name>&theme=dark`)
+- **Dark Mode**: Follows the OS setting at first, remembers your choice, and can be set with `?theme=`
 
 ## Technologies Used
 

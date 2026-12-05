@@ -33,6 +33,16 @@ function ProfileSection({ username, darkMode }) {
     };
   }, [username]);
 
+  // Name the browser tab after the person on the card
+  useEffect(() => {
+    if (!user) return;
+    const defaultTitle = document.title;
+    document.title = `${user.name || user.login} (@${user.login}) · GitHub Visualizer`;
+    return () => {
+      document.title = defaultTitle;
+    };
+  }, [user]);
+
   if (!user) return null;
 
   return (

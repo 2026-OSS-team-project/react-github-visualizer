@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react';
-import { getUserRepos, getUserLanguages, getPinnedRepos, getRepoContributors } from './services/githubService';
+import { getUserRepos, getUserLanguages, getPinnedRepos, getProfileSummary } from './services/githubService';
 import { cn } from './utils/cn';
 import { getUsernameFromUrl, pushUsernameToUrl, isValidUsername } from './utils/username';
+import { getInitialDarkMode, saveTheme } from './utils/theme';
 import Header from './components/Header';
 import LoadingScreen from './components/LoadingScreen';
 import ErrorMessage from './components/ErrorMessage';
 import OverviewStats from './components/OverviewStats';
 import RepoList from './components/RepoList';
 import LanguageChart from './components/LanguageChart';
-import ContributionsChart from './components/ContributionsChart';
 import UsernameModal from './components/UsernameModal';
 import ProfileSection from './components/ProfileSection';
 import PinnedRepos from './components/PinnedRepos';
@@ -27,10 +27,11 @@ function App() {
   const [pinnedRepos, setPinnedRepos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(getInitialDarkMode);
   // null while loading
   const [aggregatedLanguages, setAggregatedLanguages] = useState(null);
-  const [topContributors, setTopContributors] = useState([]);
+  // null while loading, false if it could not be loaded
+  const [stats, setStats] = useState(null);
 
   // Keep username in sync when the user navigates with browser back/forward
   useEffect(() => {
@@ -43,6 +44,11 @@ function App() {
     if (name === username) return;
     pushUsernameToUrl(name);
     setUsername(name);
+  };
+
+  const toggleDarkMode = () => {
+    saveTheme(!darkMode);
+    setDarkMode(!darkMode);
   };
 
   useEffect(() => {
@@ -58,7 +64,7 @@ function App() {
       setRepos([]);
       setPinnedRepos([]);
       setAggregatedLanguages(null);
-      setTopContributors([]);
+      setStats(null);
 
       if (!isValidUsername(username)) {
         setError(`"${username}" is not a valid GitHub username.`);
@@ -75,6 +81,19 @@ function App() {
           if (ignore) return;
           console.error('Error fetching languages:', err);
           setAggregatedLanguages({});
+        })
+        // Asked afterwards on purpose: the proxy then reuses the repository list it just collected
+        .finally(() => {
+          if (ignore) return;
+          getProfileSummary(username)
+            .then((profile) => {
+              if (!ignore) setStats(profile.stats);
+            })
+            .catch((err) => {
+              if (ignore) return;
+              console.error('Error fetching totals:', err);
+              setStats(false);
+            });
         });
 
       getPinnedRepos(username)
@@ -90,35 +109,6 @@ function App() {
         if (ignore) return;
         setRepos(repoData);
 
-        // Get total contributions for each repo (sum of all contributors' contributions per repo)
-        const repoContributions = [];
-        for (const repo of repoData.slice(0, 10)) { // Limit to first 10 repos to avoid rate limits
-          try {
-            const contribData = await getRepoContributors(username, repo.name);
-            const totalContributions = contribData.reduce((sum, contrib) => sum + contrib.contributions, 0);
-            repoContributions.push({
-              name: repo.name,
-              contributions: totalContributions,
-              full_name: repo.full_name
-            });
-          } catch (err) {
-            console.error(`Error fetching contributors for ${repo.name}:`, err);
-            // Add repo with 0 contributions if we can't fetch
-            repoContributions.push({
-              name: repo.name,
-              contributions: 0,
-              full_name: repo.full_name
-            });
-          }
-        }
-        if (ignore) return;
-
-        // Sort repos by total contributions and take top 5
-        const topReposByContributions = repoContributions
-          .sort((a, b) => b.contributions - a.contributions)
-          .slice(0, 5);
-
-        setTopContributors(topReposByContributions);
       } catch (err) {
         if (ignore) return;
         console.error('Error fetching data:', err);
@@ -142,10 +132,6 @@ function App() {
     }
   }, [darkMode]);
 
-  // Pinned repositories have their own section, so leave them out of the list
-  const pinnedNames = new Set(pinnedRepos.map((repo) => repo.fullName));
-  const listedRepos = repos.filter((repo) => !pinnedNames.has(repo.full_name));
-
   let content;
   if (!username) {
     content = null;
@@ -160,17 +146,21 @@ function App() {
 
         <ContributionCity key={username} username={username} darkMode={darkMode} />
 
-        <OverviewStats repos={repos} darkMode={darkMode} />
+        <OverviewStats stats={stats} darkMode={darkMode} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 lg:order-1 order-2">
-            <RepoList repos={listedRepos} username={username} darkMode={darkMode}/>
+            <RepoList
+              key={username}
+              repos={repos}
+              pinnedRepos={pinnedRepos}
+              username={username}
+              darkMode={darkMode}
+            />
           </div>
-          
 
-          <aside className="grid content-start grid-cols-2 lg:grid-cols-1 gap-4 order-1 lg:order-2">
+          <aside className="grid content-start gap-4 order-1 lg:order-2">
             <LanguageChart languages={aggregatedLanguages} darkMode={darkMode} />
-            <ContributionsChart topRepos={topContributors} darkMode={darkMode} />
           </aside>
         </div>
       </>
@@ -185,7 +175,7 @@ function App() {
           username={username}
           onSearch={handleSearch}
           darkMode={darkMode}
-          onToggleDarkMode={() => setDarkMode(!darkMode)}
+          onToggleDarkMode={toggleDarkMode}
         />
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
