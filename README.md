@@ -14,6 +14,7 @@ A simple React-based tool for visualizing GitHub repository data, including stat
 
 - **Overview Stats**: Displays total stars and forks across all repositories
 - **Repository List**: Shows all public repositories with key details
+- **Repository README**: Previews each README in the list and opens the full text in a modal
 - **Language Breakdown**: Pie chart showing programming languages used
 - **Top Contributors**: Bar chart of top contributors for the most starred repository
 - **Dark Mode**: Toggle between light and dark themes

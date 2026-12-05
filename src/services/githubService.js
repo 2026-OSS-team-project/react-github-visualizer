@@ -44,3 +44,19 @@ export const searchRepos = async (query, perPage = 10) => {
   });
   return response.data.items;
 };
+
+// The list preview and the full view share one request per repository
+const readmeRequests = new Map();
+
+export const getRepoReadme = (owner, repo) => {
+  const key = `${owner}/${repo}`;
+  if (!readmeRequests.has(key)) {
+    const request = api.get(`/repos/${owner}/${repo}/readme`).then((response) => response.data);
+    // A missing README stays cached; other failures can be retried
+    request.catch((err) => {
+      if (err.response?.status !== 404) readmeRequests.delete(key);
+    });
+    readmeRequests.set(key, request);
+  }
+  return readmeRequests.get(key);
+};
