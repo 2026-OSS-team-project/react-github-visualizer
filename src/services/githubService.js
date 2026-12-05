@@ -41,10 +41,3 @@ export const searchRepos = async (query, perPage = 10) => {
   });
   return response.data.items;
 };
-
-export const getUserEvents = async (username, perPage = 30) => {
-  const response = await api.get(`/users/${username}/events`, {
-    params: { per_page: perPage },
-  });
-  return response.data;
-};

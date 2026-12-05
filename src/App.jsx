@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getUserRepos, getUserEvents, getRepoLanguages, getRepoContributors } from './services/githubService';
+import { getUserRepos, getRepoLanguages, getRepoContributors } from './services/githubService';
 import { cn } from './utils/cn';
 import { getUsernameFromUrl, pushUsernameToUrl, isValidUsername } from './utils/username';
 import Header from './components/Header';
@@ -9,7 +9,6 @@ import OverviewStats from './components/OverviewStats';
 import RepoList from './components/RepoList';
 import LanguageChart from './components/LanguageChart';
 import ContributionsChart from './components/ContributionsChart';
-import RecentActivity from './components/RecentActivity';
 
 function getErrorMessage(error, username) {
   const status = error.response?.status;
@@ -21,7 +20,6 @@ function getErrorMessage(error, username) {
 function App() {
   const [username, setUsername] = useState(getUsernameFromUrl);
   const [repos, setRepos] = useState([]);
-  const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [darkMode, setDarkMode] = useState(false);
@@ -49,7 +47,6 @@ function App() {
       setLoading(true);
       setError('');
       setRepos([]);
-      setEvents([]);
       setAggregatedLanguages({});
       setTopContributors([]);
 
@@ -60,13 +57,9 @@ function App() {
       }
 
       try {
-        const [repoData, eventData] = await Promise.all([
-          getUserRepos(username),
-          getUserEvents(username)
-        ]);
+        const repoData = await getUserRepos(username);
         if (ignore) return;
         setRepos(repoData);
-        setEvents(eventData.slice(0, 10)); // Top 10 recent events
 
         // Aggregate languages from first 5 repos to avoid rate limits
         const languages = {};
@@ -154,9 +147,6 @@ function App() {
           <aside className="grid content-start grid-cols-2 lg:grid-cols-1 gap-4 order-1 lg:order-2">
             <LanguageChart languages={aggregatedLanguages} darkMode={darkMode} />
             <ContributionsChart topRepos={topContributors} darkMode={darkMode} />
-            <div className="col-span-2 lg:col-span-1">
-              <RecentActivity events={events} darkMode={darkMode} />
-            </div>
           </aside>
         </div>
       </>

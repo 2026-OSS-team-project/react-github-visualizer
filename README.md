@@ -1,6 +1,6 @@
 # GitHub Visualizer
 
-A simple React-based tool for visualizing GitHub repository data, including stats, languages, contributors, and recent activity.
+A simple React-based tool for visualizing GitHub repository data, including stats, languages, and contributors.
 
 [origin](https://github.com/pipitonelabs/react-github-visualizer)
 [Vercel URL](https://react-github-visualizer-omega.vercel.app/)
@@ -16,7 +16,6 @@ A simple React-based tool for visualizing GitHub repository data, including stat
 - **Repository List**: Shows all public repositories with key details
 - **Language Breakdown**: Pie chart showing programming languages used
 - **Top Contributors**: Bar chart of top contributors for the most starred repository
-- **Recent Activity**: List of recent GitHub events
 - **Dark Mode**: Toggle between light and dark themes
 
 ## Technologies Used
