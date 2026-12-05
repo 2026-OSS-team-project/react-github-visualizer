@@ -23,20 +23,20 @@ const heightFor = (count, max) => (count > 0 ? 6 + Math.sqrt(count / max) * MAX_
 
 const points = (list) => list.map((p) => p.join(',')).join(' ');
 
-// Lit windows for the night view, following the slant of each wall
-function Windows({ x, y, height, w, h }) {
+// Windows following the slant of each wall
+function Windows({ x, y, height, w, h, color }) {
   const floors = Math.floor((height - 4) / 9);
   return Array.from({ length: floors }, (_, floor) => {
     const top = y - height + 5 + floor * 9;
     return [-1, 1].map((side) => {
-      // Not every window is lit; the pattern is fixed so it does not flicker on re-render
+      // Some spots are left blank; the pattern is fixed so it does not flicker on re-render
       if ((floor * 7 + Math.round(x) + side * 3) % 4 === 0) return null;
       const wx = x + side * w * 0.5;
       const wy = top + h * 0.5;
       return (
         <polygon
           key={`${floor}${side}`}
-          fill="#fde68a"
+          fill={color}
           points={points([
             [wx - 1.6, wy - side * -0.8],
             [wx + 1.6, wy + side * -0.8],
@@ -73,7 +73,10 @@ const Building = memo(function Building({ day, week, max, darkMode, active, onSe
       <polygon points={rightWall} fill={color} />
       <polygon points={rightWall} fill="#000" fillOpacity="0.34" />
       <polygon points={roof} fill={active ? '#f59e0b' : color} />
-      {darkMode && day.count > 0 && <Windows x={x} y={y} height={height} w={w} h={h} />}
+      {day.count > 0 && (
+        // Pale glass by day, warm light by night
+        <Windows x={x} y={y} height={height} w={w} h={h} color={darkMode ? '#fde68a' : '#e0f2fe'} />
+      )}
     </g>
   );
 });
