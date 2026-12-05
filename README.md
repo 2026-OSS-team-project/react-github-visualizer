@@ -12,7 +12,7 @@ A simple React-based tool for visualizing GitHub repository data, including stat
 
 ## Features
 
-- **Overview Stats**: Displays total stars, forks, and watchers across all repositories
+- **Overview Stats**: Displays total stars and forks across all repositories
 - **Repository List**: Shows all public repositories with key details
 - **Language Breakdown**: Pie chart showing programming languages used
 - **Top Contributors**: Bar chart of top contributors for the most starred repository
