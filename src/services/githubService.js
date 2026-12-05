@@ -23,6 +23,12 @@ export const getUserRepos = async (username, perPage = 100) => {
   return response.data;
 };
 
+// Up to six repositories pinned on the profile
+export const getPinnedRepos = async (username) => {
+  const response = await api.get(`/graphql/users/${username}/pinned`);
+  return response.data.repositories;
+};
+
 export const getRepo = async (owner, repo) => {
   const response = await api.get(`/repos/${owner}/${repo}`);
   return response.data;

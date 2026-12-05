@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getUserRepos, getUserLanguages, getRepoContributors } from './services/githubService';
+import { getUserRepos, getUserLanguages, getPinnedRepos, getRepoContributors } from './services/githubService';
 import { cn } from './utils/cn';
 import { getUsernameFromUrl, pushUsernameToUrl, isValidUsername } from './utils/username';
 import Header from './components/Header';
@@ -11,6 +11,7 @@ import LanguageChart from './components/LanguageChart';
 import ContributionsChart from './components/ContributionsChart';
 import UsernameModal from './components/UsernameModal';
 import ProfileSection from './components/ProfileSection';
+import PinnedRepos from './components/PinnedRepos';
 
 function getErrorMessage(error, username) {
   const status = error.response?.status;
@@ -22,6 +23,7 @@ function getErrorMessage(error, username) {
 function App() {
   const [username, setUsername] = useState(getUsernameFromUrl);
   const [repos, setRepos] = useState([]);
+  const [pinnedRepos, setPinnedRepos] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [darkMode, setDarkMode] = useState(false);
@@ -53,6 +55,7 @@ function App() {
       setLoading(true);
       setError('');
       setRepos([]);
+      setPinnedRepos([]);
       setAggregatedLanguages(null);
       setTopContributors([]);
 
@@ -71,6 +74,14 @@ function App() {
           if (ignore) return;
           console.error('Error fetching languages:', err);
           setAggregatedLanguages({});
+        });
+
+      getPinnedRepos(username)
+        .then((pinned) => {
+          if (!ignore) setPinnedRepos(pinned);
+        })
+        .catch((err) => {
+          if (!ignore) console.error('Error fetching pinned repositories:', err);
         });
 
       try {
@@ -130,6 +141,10 @@ function App() {
     }
   }, [darkMode]);
 
+  // Pinned repositories have their own section, so leave them out of the list
+  const pinnedNames = new Set(pinnedRepos.map((repo) => repo.fullName));
+  const listedRepos = repos.filter((repo) => !pinnedNames.has(repo.full_name));
+
   let content;
   if (!username) {
     content = null;
@@ -140,11 +155,13 @@ function App() {
   } else {
     content = (
       <>
+        {pinnedRepos.length > 0 && <PinnedRepos repos={pinnedRepos} darkMode={darkMode} />}
+
         <OverviewStats repos={repos} darkMode={darkMode} />
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 lg:order-1 order-2">
-            <RepoList repos={repos} username={username} darkMode={darkMode}/>
+            <RepoList repos={listedRepos} username={username} darkMode={darkMode}/>
           </div>
           
 
