@@ -187,6 +187,7 @@ function App() {
               key={username}
               username={username}
               languages={languageStats}
+              stats={stats}
               darkMode={darkMode}
             />
           )}

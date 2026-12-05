@@ -18,11 +18,11 @@ function Badge({ language }) {
 }
 
 // languages: null while loading
-function LanguageBadges({ languages }) {
+function LanguageBadges({ languages, className = 'mt-5 flex flex-wrap gap-2' }) {
   if (!languages?.length) return null;
 
   return (
-    <ul aria-label="Frequently used languages" className="mt-5 flex flex-wrap gap-2">
+    <ul aria-label="Frequently used languages" className={className}>
       {getTopLanguages(languages).map((language) => (
         <li key={language.name}>
           <Badge language={language} />

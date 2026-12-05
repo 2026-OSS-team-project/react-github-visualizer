@@ -1,7 +1,8 @@
-import { Building2, ExternalLink, Link as LinkIcon, MapPin } from 'lucide-react';
+import { useState } from 'react';
+import { Building2, ExternalLink, Link as LinkIcon, MapPin, QrCode } from 'lucide-react';
 import { cn } from '../utils/cn';
 import Card from './Card';
-import ShareButton from './ShareButton';
+import ShareCardModal from './ShareCardModal';
 import LanguageBadges from './LanguageBadges';
 
 // The website field is free text: add the scheme if missing and allow web links only
@@ -25,7 +26,8 @@ function Meta({ icon, children }) {
 }
 
 // The business card at the top of the page
-function ProfileCard({ user, languages, darkMode }) {
+function ProfileCard({ user, languages, stats, darkMode }) {
+  const [sharing, setSharing] = useState(false);
   const websiteUrl = getWebsiteUrl(user.blog);
   // Organizations cannot follow anyone
   const counts = [
@@ -63,7 +65,13 @@ function ProfileCard({ user, languages, darkMode }) {
             >
               GitHub <ExternalLink className="h-4 w-4 ml-2" />
             </a>
-            <ShareButton username={user.login} darkMode={darkMode} />
+            <button
+              type="button"
+              onClick={() => setSharing(true)}
+              className="flex items-center px-4 py-2 rounded-lg bg-blue-600 text-sm text-white hover:bg-blue-700 transition-colors"
+            >
+              <QrCode className="h-4 w-4 mr-2" /> Share card
+            </button>
           </div>
         </div>
 
@@ -102,6 +110,16 @@ function ProfileCard({ user, languages, darkMode }) {
           ))}
         </dl>
       </div>
+
+      {sharing && (
+        <ShareCardModal
+          user={user}
+          languages={languages}
+          stats={stats}
+          darkMode={darkMode}
+          onClose={() => setSharing(false)}
+        />
+      )}
     </Card>
   );
 }

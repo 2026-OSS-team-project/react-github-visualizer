@@ -20,7 +20,7 @@ A React app that turns a GitHub account into a developer business card: profile,
 - **Repository List**: Shows public repositories with key details, 100 at a time
 - **Repository README**: Previews each README in the list and opens the full text in a modal
 - **Languages**: Pie chart of programming languages by code size
-- **Share Link**: Copies a link to a user's card, including the current theme (`?user=<name>&theme=dark`)
+- **Share Card**: Opens a one-page business card with a QR code, and copies its link including the current theme (`?user=<name>&theme=dark`)
 - **Dark Mode**: Follows the OS setting at first, remembers your choice, and can be set with `?theme=`
 
 ## Technologies Used
