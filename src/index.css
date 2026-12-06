@@ -13,3 +13,18 @@ body {
   min-width: 500px;
   width: 100%;
 }
+
+/* Contribution City: buildings rise from the ground, week by week */
+@media (prefers-reduced-motion: no-preference) {
+  .city-building {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: city-rise 0.5s ease-out backwards;
+  }
+}
+
+@keyframes city-rise {
+  from {
+    transform: scaleY(0);
+  }
+}

@@ -3,7 +3,7 @@ import { Search } from 'lucide-react';
 import { cn } from '../utils/cn';
 import { isValidUsername } from '../utils/username';
 
-function SearchBar({ defaultValue, onSearch, darkMode }) {
+function SearchBar({ defaultValue, onSearch, darkMode, autoFocus, fullWidth }) {
   const [input, setInput] = useState(defaultValue);
   const [validationError, setValidationError] = useState('');
 
@@ -23,15 +23,23 @@ function SearchBar({ defaultValue, onSearch, darkMode }) {
     <form onSubmit={handleSubmit} className="relative flex items-center space-x-2">
       <input
         type="text"
+        autoFocus={autoFocus}
         value={input}
         onChange={(e) => {
           setInput(e.target.value);
           if (validationError) setValidationError('');
         }}
+        onKeyDown={(e) => {
+          // Skip the Enter that only confirms an IME composition (e.g. Korean input)
+          if (e.key !== 'Enter' || e.nativeEvent.isComposing) return;
+          e.preventDefault(); // avoid a second, native form submission
+          e.currentTarget.form.requestSubmit();
+        }}
         placeholder="GitHub username"
         aria-label="GitHub username"
         className={cn(
-          "w-40 sm:w-56 px-3 py-2 rounded-lg border text-sm outline-none focus:ring-2 focus:ring-blue-500",
+          "px-3 py-2 rounded-lg border outline-none focus:ring-2 focus:ring-blue-500",
+          fullWidth ? "flex-1 min-w-0 text-base" : "w-40 sm:w-56 text-sm",
           darkMode
             ? "bg-gray-700 border-gray-600 text-white placeholder-gray-400"
             : "bg-white border-gray-300 text-gray-900 placeholder-gray-500",

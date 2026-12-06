@@ -1,4 +1,3 @@
-export const DEFAULT_USERNAME = 'pipitonelabs';
 export const USERNAME_QUERY_KEY = 'user';
 
 // GitHub usernames: 1-39 chars, alphanumeric or single hyphens, no leading/trailing hyphen
@@ -8,10 +7,10 @@ export function isValidUsername(name) {
   return USERNAME_PATTERN.test(name);
 }
 
-// Reads ?user=<name> from the current URL; falls back to the default user
+// Reads ?user=<name> from the current URL; returns '' if missing
 export function getUsernameFromUrl() {
   const value = new URLSearchParams(window.location.search).get(USERNAME_QUERY_KEY);
-  return value?.trim() || DEFAULT_USERNAME;
+  return value?.trim() || '';
 }
 
 // Pushes ?user=<name> into the address bar so the view can be shared and navigated back

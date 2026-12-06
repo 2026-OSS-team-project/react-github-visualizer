@@ -1,4 +1,4 @@
-import { Star, GitFork, Eye } from 'lucide-react';
+import { Star, GitFork } from 'lucide-react';
 import Card from './Card';
 
 function StatCard({ icon, label, value, darkMode }) {
@@ -8,26 +8,30 @@ function StatCard({ icon, label, value, darkMode }) {
         {icon}
         <div>
           <p className="text-sm font-medium text-gray-600 dark:text-gray-400">{label}</p>
-          <p className="text-2xl font-bold text-gray-900 dark:text-white">{value.toLocaleString()}</p>
+          <p className="text-2xl font-bold text-gray-900 dark:text-white">{value}</p>
         </div>
       </div>
     </Card>
   );
 }
 
-function OverviewStats({ repos, darkMode }) {
-  const totalStars = repos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
-  const totalForks = repos.reduce((sum, repo) => sum + repo.forks_count, 0);
-  const totalWatchers = repos.reduce((sum, repo) => sum + repo.watchers_count, 0);
+// stats: null while loading, false if it could not be loaded
+function OverviewStats({ stats, darkMode }) {
+  const format = (value) => {
+    if (stats === null) return '…';
+    return stats ? value.toLocaleString() : '-';
+  };
 
   return (
     <section className="mb-8">
-      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Overview Stats</h2>
-      <div className="grid grid-cols-3 gap-4">
-        <StatCard icon={<Star className="h-8 w-8 mr-3 text-yellow-500" />} label="Total Stars" value={totalStars} darkMode={darkMode} />
-        <StatCard icon={<GitFork className="h-8 w-8 mr-3 text-green-500" />} label="Total Forks" value={totalForks} darkMode={darkMode} />
-        <StatCard icon={<Eye className="h-8 w-8 mr-3 text-purple-500" />} label="Total Watchers" value={totalWatchers} darkMode={darkMode} />
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Highlights</h2>
+      <div className="grid grid-cols-2 gap-4">
+        <StatCard icon={<Star className="h-8 w-8 mr-3 text-yellow-500" />} label="Stars earned" value={format(stats?.totalStars)} darkMode={darkMode} />
+        <StatCard icon={<GitFork className="h-8 w-8 mr-3 text-green-500" />} label="Times forked" value={format(stats?.totalForks)} darkMode={darkMode} />
       </div>
+      <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+        {stats?.truncated ? 'From the first 1,000 public repositories they own (forks excluded).' : 'From all public repositories they own (forks excluded).'}
+      </p>
     </section>
   );
 }
