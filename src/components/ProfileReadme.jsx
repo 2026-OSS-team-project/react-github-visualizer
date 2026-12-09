@@ -22,7 +22,7 @@ function ProfileReadme({ readme, darkMode }) {
 
   return (
     <div>
-      <SectionHeading eyebrow="About" title="In their own words" />
+      <SectionHeading eyebrow="About" title="In My Own Words" />
       <Card darkMode={darkMode} className="rounded-2xl sm:px-10">
         <div className={cn('relative', !expanded && 'max-h-96 overflow-hidden')}>
           {/* flow-root keeps child margins inside the measured height */}

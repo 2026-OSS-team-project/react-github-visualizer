@@ -4,13 +4,13 @@
 
 html,
 body {
-  min-width: 500px;
+  min-width: 300px;
   width: 100%;
   margin: 0;
 }
 
 #root {
-  min-width: 500px;
+  min-width: 300px;
   width: 100%;
 }
 
