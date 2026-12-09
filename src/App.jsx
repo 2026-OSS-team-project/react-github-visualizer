@@ -149,10 +149,10 @@ function App() {
 
         <ContributionCity key={username} username={username} darkMode={darkMode} />
 
-        <OverviewStats stats={stats} darkMode={darkMode} />
+        
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <div className="lg:col-span-2 lg:order-1 order-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="md:col-span-2 md:order-1 order-2">
             <RepoList
               key={username}
               repos={repos}
@@ -162,7 +162,8 @@ function App() {
             />
           </div>
 
-          <aside className="grid content-start gap-4 order-1 lg:order-2">
+          <aside className="grid content-start gap-4 order-1 md:order-2">
+            <OverviewStats stats={stats} darkMode={darkMode} />
             <LanguageChart languages={languageBytes} darkMode={darkMode} />
           </aside>
         </div>

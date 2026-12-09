@@ -9,7 +9,7 @@ function RepoCard({ repo, username, darkMode, onShowReadme }) {
   return (
     <Card darkMode={darkMode}>
       <div className="flex justify-between items-start mb-2">
-        <h3 className="text-xl font-semibold text-gray-900 dark:text-white">
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-white break-words min-w-0">
           <a
             href={`https://github.com/${username}/${repo.name}`}
             target="_blank"
@@ -55,6 +55,7 @@ function RepoList({ repos, pinnedRepos, username, darkMode }) {
   const [nextPage, setNextPage] = useState(repos.length === REPOS_PER_PAGE ? 2 : null);
   const [loadingMore, setLoadingMore] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [showAll, setShowAll] = useState(false);
 
   const loadMore = async () => {
     setLoadingMore(true);
@@ -81,7 +82,7 @@ function RepoList({ repos, pinnedRepos, username, darkMode }) {
     <section className="lg:col-span-2">
       <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Repositories ({listed.length}{nextPage ? '+' : ''})</h2>
       <div className="grid grid-cols-1 gap-6">
-        {listed.map((repo) => (
+        {(showAll ? listed : listed.slice(0, 5)).map((repo) => (
           <RepoCard
             key={repo.id}
             repo={repo}
@@ -91,6 +92,19 @@ function RepoList({ repos, pinnedRepos, username, darkMode }) {
           />
         ))}
       </div>
+
+        {listed.length > 5 && (
+          <div className="mt-6 text-center">
+            <button
+              type="button"
+              onClick={() => setShowAll(!showAll)}
+              className="px-4 py-2 rounded-lg border border-gray-300 bg-white dark:bg-gray-700 dark:border-gray-600 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"
+            >
+              {showAll ? 'Show less' : 'Show more repositories'}
+            </button>
+          </div>
+        )}
+
       {nextPage && (
         <div className="mt-6 text-center">
           {loadFailed && <p className="mb-2 text-sm text-red-500">Failed to load more repositories.</p>}

@@ -12,7 +12,7 @@ function Stat({ label, value }) {
   return (
     <div className="rounded-xl bg-gray-50 dark:bg-gray-900/50 px-4 py-3">
       <dt className="text-xs text-gray-500 dark:text-gray-400">{label}</dt>
-      <dd className="text-xl font-bold text-gray-900 dark:text-white">{value}</dd>
+      <dd className="text-xl text-gray-900 dark:text-white">{value}</dd>
     </div>
   );
 }
@@ -88,31 +88,35 @@ function ContributionCity({ username, darkMode }) {
           !result?.failed && <p className="py-8 text-center text-gray-500 dark:text-gray-400">Building the city...</p>
         ) : (
           <div className={cn('transition-opacity', loading && 'opacity-50')}>
-            <dl className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <Stat label="Contributions" value={data.totalContributions.toLocaleString()} />
-              <Stat label="Active days" value={activeDays} />
-              <Stat label="Longest streak" value={`${longestStreak} days`} />
-              <Stat label="Busiest day" value={busiest ? `${busiest.count} · ${busiest.date}` : '-'} />
-            </dl>
+            <div className="flex flex-col md:flex-row md:gap-5">
 
-            <div className="mt-4 mb-2 flex flex-wrap items-center justify-between gap-2">
-              <p aria-live="polite" className="h-5 text-sm font-medium text-gray-700 dark:text-gray-200">
-                {selected ? `${selected.date}: ${plural(selected.count)}` : 'Hover or tap a building'}
-              </p>
-              <CityLegend darkMode={darkMode} />
-            </div>
+              <dl className="grid grid-cols-2 md:grid-cols-1 md:w-48 md:shrink-0 gap-3">
+                <Stat label="Contributions" value={data.totalContributions.toLocaleString()} />
+                <Stat label="Active days" value={activeDays} />
+                <Stat label="Longest streak" value={`${longestStreak} days`} />
+                <Stat label="Busiest day" value={busiest ? `${busiest.count} · ${busiest.date}` : '-'} />
+              </dl>
 
-            {/* Day or night sky behind the city */}
-            <div className="overflow-x-auto rounded-xl bg-gradient-to-b from-sky-100 to-white dark:from-slate-950 dark:to-gray-800 p-3">
-              <CitySkyline
-                // Remount per period so the buildings rise again
-                key={data.from}
-                weeks={data.weeks}
-                max={busiest?.count ?? 1}
-                darkMode={darkMode}
-                selected={selected}
-                onSelect={setSelected}
-              />
+              <div className="min-w-0 flex-1">
+                <div className="mt-4 mb-2 flex flex-wrap items-center justify-between gap-2 md:mt-0">
+                  <p aria-live="polite" className="h-5 text-sm font-medium text-gray-700 dark:text-gray-200">
+                    {selected ? `${selected.date}: ${plural(selected.count)}` : 'Hover or tap a building'}
+                  </p>
+                  <CityLegend darkMode={darkMode} />
+                </div>
+
+                {/* Day or night sky behind the city */}
+                <div className="overflow-x-auto rounded-xl bg-gradient-to-b from-sky-100 to-white dark:from-slate-950 dark:to-gray-800 p-3">
+                  <CitySkyline
+                    key={data.from}
+                    weeks={data.weeks}
+                    max={busiest?.count ?? 1}
+                    darkMode={darkMode}
+                    selected={selected}
+                    onSelect={setSelected}
+                  />
+                </div>
+              </div>
             </div>
 
             <details className="mt-2 text-sm text-gray-600 dark:text-gray-300">

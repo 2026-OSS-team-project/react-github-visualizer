@@ -78,7 +78,7 @@ function ProfileCard({ user, languages, stats, darkMode }) {
         <h2 className="mt-5 text-3xl sm:text-4xl font-extrabold tracking-tight break-words text-gray-900 dark:text-white">
           {user.name || user.login}
         </h2>
-        <p className="font-mono text-sm text-gray-500 dark:text-gray-400">@{user.login}</p>
+        <p className="font-mono text-base text-gray-500 dark:text-gray-400 pt-3">@{user.login}</p>
 
         {user.bio && (
           <p className="mt-4 max-w-2xl text-lg leading-relaxed whitespace-pre-line break-words text-gray-700 dark:text-gray-200">

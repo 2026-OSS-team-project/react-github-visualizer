@@ -25,7 +25,7 @@ function OverviewStats({ stats, darkMode }) {
   return (
     <section className="mb-8">
       <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Highlights</h2>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-1">
         <StatCard icon={<Star className="h-8 w-8 mr-3 text-yellow-500" />} label="Stars earned" value={format(stats?.totalStars)} darkMode={darkMode} />
         <StatCard icon={<GitFork className="h-8 w-8 mr-3 text-green-500" />} label="Times forked" value={format(stats?.totalForks)} darkMode={darkMode} />
       </div>
